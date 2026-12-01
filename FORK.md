@@ -2,7 +2,7 @@
 
 A personal fork of [FileBrowser Quantum](https://github.com/gtsteffaniak/filebrowser)
 that follows upstream **stable** releases and adds a few small changes on top.
-The image is published for **linux/arm64** at `ghcr.io/rzyua/filebrowser`.
+The image is published for **linux/amd64** and **linux/arm64** at `ghcr.io/rzyua/filebrowser`.
 
 ## Modifications
 
@@ -75,12 +75,13 @@ Tags on `ghcr.io/rzyua/filebrowser`:
 - `sha-<commit>`: exact build.
 - `stable`, `latest`: newest fork build.
 
-Built by `.github/workflows/fork-image.yaml` from upstream's own `_docker/Dockerfile` (the full image, with ffmpeg and MuPDF) on GitHub's native arm64 runners. It runs on every push to `custom` (build, smoke test, push), on pushes to `claude/**` and `feat/**` (build and smoke test only), and weekly to pick up Alpine security fixes.
+Built by `.github/workflows/fork-image.yaml` from upstream's own `_docker/Dockerfile` (the full image, with ffmpeg and MuPDF) on GitHub's native amd64 and arm64 runners (one job per arch, then a job that joins them into one multi-arch manifest). It runs on every push to `custom` (build, smoke test, push), on pushes to `claude/**` and `feat/**` (build and smoke test only), and weekly to pick up Alpine security fixes.
 
 Build locally:
 
 ```sh
-docker buildx build --platform linux/arm64 -f _docker/Dockerfile \
+# use linux/arm64 on ARM hosts
+docker buildx build --platform linux/amd64 -f _docker/Dockerfile \
   --build-arg VERSION=dev-rz --build-arg REVISION=$(git rev-parse --short HEAD) \
   -t filebrowser:dev --load .
 ```

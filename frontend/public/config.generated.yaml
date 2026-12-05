@@ -150,7 +150,7 @@ auth:
   key: ""                                 # secret: HMAC key for JWT tokens. If unset in config/env, one is generated and stored in the application database.
   totpSecret: ""                          # secret: secret used to encrypt TOTP secrets
 frontend:
-  name: "FileBrowser Quantum"             # display name, PWA installation name is capped at 30 characters
+  name: "Dropkor"                         # display name, PWA installation name is capped at 30 characters
   disableDefaultLinks: false              # disable default links in the sidebar
   disableUsedPercentage: false            # disable used percentage for the sources in the sidebar
   externalLinks:

@@ -938,7 +938,7 @@ func SetDefaults(generate bool) Settings {
 			},
 		},
 		Frontend: Frontend{
-			Name:        "FileBrowser Quantum",
+			Name:        "Dropkor", // fork: Dropkor branding
 			Description: defaultFrontendDescription,
 		},
 		UserDefaults: UserDefaults{
@@ -1116,7 +1116,7 @@ func loadLoginIcon() {
 	allowedFormats := []string{".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 
 	// Set default embedded icon path - just use favicon.svg (light/dark handled by CSS)
-	Env.LoginIconEmbeddedPath = "img/icons/favicon.svg"
+	Env.LoginIconEmbeddedPath = "img/fork/dropkor-login.png" // fork: Dropkor branding
 
 	// Check if a custom login icon path is configured
 	if Config.Frontend.LoginIcon == "" {

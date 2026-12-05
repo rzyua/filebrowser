@@ -48,3 +48,5 @@ void router.isReady().then(() => app.mount("#app"));
 
 // fork: hand-maintained translation overrides (ES imports are hoisted, so this runs at startup)
 import "@/i18n/fork/overlay";
+// fork: Dropkor branding (logo in login, sidebar and share header)
+import "./css/fork/dropkor.css";

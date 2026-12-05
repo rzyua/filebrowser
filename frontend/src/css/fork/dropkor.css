@@ -1,0 +1,84 @@
+/*
+ * fork: Dropkor branding.
+ * Logo in the login card, at the top of the sidebar and in the header of
+ * public shares. Colours stay the stock theme; only the accent is the logo's
+ * blue. The login image and favicon are served by the backend
+ * (public/img/fork/dropkor-login.png, public/img/icons/favicon.*).
+ */
+:root {
+  --dk-mark: url("@/assets/fork/dropkor-mark-light.png");
+  --dk-word: url("@/assets/fork/dropkor-wordmark-light.png");
+  --blue: #1e8fff;
+  --dark-blue: #1673d6;
+  --primaryColor: var(--blue);
+}
+
+.dark-mode {
+  --dk-mark: url("@/assets/fork/dropkor-mark.png");
+  --dk-word: url("@/assets/fork/dropkor-wordmark.png");
+}
+
+/* Login: the logo already carries the name, so show it full width instead
+   of the small square icon plus the name underneath. */
+#login .login-card {
+  width: 22em;
+  max-width: 92vw;
+}
+
+#login .login-icon {
+  width: 100%;
+  height: auto;
+  max-height: 7em;
+}
+
+#login .login-brand:first-child {
+  margin-bottom: 1.4em;
+}
+
+#login .brand-text {
+  display: none;
+}
+
+/* The served login image is the white logo for dark mode; light mode swaps
+   in the navy version. This also replaces a custom frontend.loginIcon in
+   light mode. */
+html:not(.dark-mode) #login .login-icon {
+  content: url("@/assets/fork/dropkor-login-light.png");
+}
+
+/* App: logo above the user card in the sidebar. */
+#sidebar::before {
+  content: "";
+  display: block;
+  flex: 0 0 auto;
+  height: 2.6em;
+  margin: 0.6em 1em 0.4em;
+  background:
+    var(--dk-mark) left center / auto 100% no-repeat,
+    var(--dk-word) 3.75em center / auto 60% no-repeat;
+}
+
+/* Public shares: the header shows a page title. With the sidebar disabled
+   the menu button does nothing, so the logo takes its place. */
+header.flexbar:has(.topTitle) .nav-toggle-button[disabled] {
+  display: none;
+}
+
+header.flexbar:has(.topTitle)::before {
+  content: "";
+  flex: 0 0 13em;
+  min-width: 13em;
+  height: 2.2em;
+  margin-left: 0.6em;
+  background:
+    var(--dk-mark) left center / auto 100% no-repeat,
+    var(--dk-word) 3.1em center / auto 58% no-repeat;
+}
+
+@media (width <= 800px) {
+  header.flexbar:has(.topTitle)::before {
+    flex-basis: 2.4em;
+    min-width: 2.4em;
+    background: var(--dk-mark) left center / auto 100% no-repeat;
+  }
+}
